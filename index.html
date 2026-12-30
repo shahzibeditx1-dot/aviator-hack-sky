@@ -14,7 +14,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--b1:#0a2f7a;--b2:#1466d8;--b3:#38bdf8;--b4:#bae6fd;--red:#ef2b3d;--gold:#ffd23f;--ink:#0b1b3a;--wh:#fff;--glass:rgba(255,255,255,.14);--gl:rgba(255,255,255,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -48,7 +48,8 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .navlinks a{padding:9px 14px;border-radius:99px;font-weight:600;font-size:14px;opacity:.9}.navlinks a:hover{background:rgba(255,255,255,.14)}
 @media(max-width:860px){.navlinks{display:none}}
 
-.hero{position:relative;z-index:5;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:40px}
+.hero{position:relative;z-index:5;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:40px}
+.hero>*{min-width:0}
 .new{display:inline-flex;align-items:center;gap:10px;padding:6px 8px 6px 6px;border-radius:99px;background:var(--glass);border:1px solid var(--gl);backdrop-filter:blur(8px);font-weight:600;font-size:14px;margin-bottom:22px}
 .new b{padding:4px 10px;border-radius:99px;background:var(--red);font-size:12px;letter-spacing:.1em}
 h1{font:400 clamp(64px,11vw,150px)/.86 "Bebas Neue",sans-serif;letter-spacing:.01em;text-shadow:0 8px 30px rgba(0,25,80,.45)}
@@ -97,13 +98,13 @@ h1 .s::after{content:"";position:absolute;left:0;right:.1em;bottom:.08em;height:
 .rows div{padding:12px 10px;border-radius:14px;text-align:center;background:rgba(3,19,47,.55);border:1px solid rgba(125,211,252,.3)}
 .rows small{display:block;font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.16em;color:#7dd3fc}
 .rows b{display:block;margin-top:6px;font:400 26px/1 "Bebas Neue",sans-serif;letter-spacing:.04em}
-.bin{margin-top:10px;font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:.24em;color:#7dd3fc;white-space:nowrap;overflow:hidden;opacity:.9}
+.bin{max-width:100%;margin-top:10px;font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:.24em;color:#7dd3fc;white-space:nowrap;overflow:hidden;opacity:.9}
 .floatlogo{position:absolute;width:118px;right:-30px;top:-46px;border-radius:50%;box-shadow:0 0 0 4px #fff,0 18px 40px rgba(0,25,80,.5);animation:bob 5s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
 .note{position:absolute;left:-24px;bottom:-26px;padding:12px 16px;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 18px 40px rgba(0,25,80,.35);font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px;animation:bob 6s ease-in-out -2s infinite}
 .note i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#22c55e;color:#fff;font-style:normal;font-size:18px}
 .note small{display:block;font-weight:500;color:#5b6b85;font-size:12px}
-@media(max-width:940px){.hero{grid-template-columns:1fr}.cockpit{margin-top:40px}.floatlogo{right:-8px;width:90px}.note{left:0}}
+@media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr)}.cockpit{margin-top:40px}.floatlogo{right:-8px;width:90px}.note{left:0}}
 
 /* ===== LIGHT CONTENT ===== */
 .light{color:var(--ink);position:relative}
